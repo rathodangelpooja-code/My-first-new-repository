@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>CampusBridge Signup</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div class="login-box">
+
+        <h1>Create Account 🚀</h1>
+
+        <p class="subtitle">
+
+            Join CampusBridge
+
+        </p>
+
+        <input type="email"
+        id="email"
+        placeholder="Enter Email">
+
+        <input type="password"
+        id="password"
+        placeholder="Enter Password">
+
+        <select id="role">
+
+            <option value="student">
+                Student
+            </option>
+
+            <option value="teacher">
+                Teacher
+            </option>
+
+            <option value="parent">
+                Parent
+            </option>
+
+        </select>
+
+        <button id="signupBtn">
+
+            Signup
+
+        </button>
+
+        <p style="margin-top:15px; color:white;">
+
+            Already have an account?
+
+            <a href="index.html"
+            style="color:#6c63ff; text-decoration:none;">
+
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("signupBtn")
+.addEventListener("click", async function(){
+console.log("Signup Button Clicked 🚀");
+    const email =
+    document.getElementById("email").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    const role =
+    document.getElementById("role").value;
+
+    try{
+
+        const response = await fetch(
+
+            "http://localhost:5000/signup",
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    email,
+                    password,
+                    role
+
+                })
+
+            }
+
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if(data.success){
+
+            window.location.href =
+            "index.html";
+
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Server Error ❌");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

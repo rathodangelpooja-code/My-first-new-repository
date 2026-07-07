@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet" href="notifications.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+    <h2>CampusBridge</h2>
+
+    <ul>
+
+        <li class="active" onclick="window.location.href='dashboard.html'">
+            🏠 Dashboard
+        </li>
+
+        <li onclick="window.location.href='assignment.html'">
+            📚 Assignments
+        </li>
+
+        <li onclick="window.location.href='attendance.html'">
+            📅 Attendance
+        </li>
+
+        <li onclick="window.location.href='notes.html'">
+            📝 Notes
+        </li>
+
+        <li onclick="window.location.href='notifications.html'">
+            🔔 Notifications
+        </li>
+
+        <li onclick="window.location.href='settings.html'">
+            ⚙ Settings
+        </li>
+
+    </ul>
+
+ </div>
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- HEADER -->
+
+            <div class="header">
+
+                <div>
+
+                    <h1>Stay Updated, Stay Ahead 🔔</h1>
+
+                    <p>
+                        Never miss important academic updates and announcements.
+                    </p>
+
+                </div>
+
+                <img src="https://i.pravatar.cc/100"
+                alt="Profile">
+
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+
+            <div class="notifications-container">
+
+                <!-- CARD 1 -->
+
+                <div class="notification-card unread">
+
+                    <div class="top">
+
+                        <span class="badge urgent">
+                            Urgent
+                        </span>
+
+                        <span class="time">
+                            10 mins ago
+                        </span>
+
+                    </div>
+
+                    <h2>Assignment Deadline Reminder 📚</h2>
+
+                    <p>
+                        Your DBMS assignment submission closes tomorrow at 11:59 PM.
+                    </p>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="notification-card">
+
+                    <div class="top">
+
+                        <span class="badge info">
+                            Update
+                        </span>
+
+                        <span class="time">
+                            1 hour ago
+                        </span>
+
+                    </div>
+
+                    <h2>Attendance Updated 📅</h2>
+
+                    <p>
+                        Your attendance for Web Development has been updated to 91%.
+                    </p>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="notification-card">
+
+                    <div class="top">
+
+                        <span class="badge event">
+                            Event
+                        </span>
+
+                        <span class="time">
+                            Today
+                        </span>
+
+                    </div>
+
+                    <h2>Hackathon Registration Open 🚀</h2>
+
+                    <p>
+                        Register now for the intercollege coding hackathon happening next week.
+                    </p>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="notification-card unread">
+
+                    <div class="top">
+
+                        <span class="badge warning">
+                            Alert
+                        </span>
+
+                        <span class="time">
+                            Just now
+                        </span>
+
+                    </div>
+
+                    <h2>Low Attendance Warning ⚠</h2>
+
+                    <p>
+                        Your attendance in Python Programming is below the required threshold.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- MOTIVATION -->
+
+            <div class="motivation">
+
+                <h2>Quick Reminder ✨</h2>
+
+                <p>
+                    “Small updates today prevent big problems tomorrow.”
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

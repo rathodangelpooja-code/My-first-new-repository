@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Parent Dashboard</title>
+
+    <link rel="stylesheet"
+    href="parent-dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>CampusBridge</h2>
+
+        <ul>
+
+            <li class="active"
+            onclick="showSection('dashboard')">
+                🏠 Dashboard
+            </li>
+
+            <li onclick="showSection('childinfo')">
+                👦 Child Info
+            </li>
+
+            <li onclick="showSection('attendance')">
+                📅 Attendance
+            </li>
+
+            <li onclick="showSection('marks')">
+                📊 Marks
+            </li>
+
+            <li onclick="showSection('notifications')">
+                🔔 Notifications
+            </li>
+
+            <li onclick="showSection('teachers')">
+                💬 Contact Teacher
+            </li>
+
+            <li onclick="showSection('settings')">
+                ⚙ Settings
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div>
+
+                <h1>Welcome Back, Parent 👨‍👩‍👧</h1>
+
+                <p>
+                    Monitor your child's academic progress and activities.
+                </p>
+
+            </div>
+
+            <img src="https://i.pravatar.cc/100?img=12"
+            alt="Parent">
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard"
+        class="section active-section">
+
+            <div class="cards-grid">
+
+                <div class="card"
+                onclick="showSection('childinfo')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+                    <h2>👦 Child Info</h2>
+
+                    <p>
+                        View student profile and class details.
+                    </p>
+
+                </div>
+
+                <div class="card"
+                onclick="showSection('attendance')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png">
+
+                    <h2>📅 Attendance</h2>
+
+                    <p>
+                        Check attendance records and reports.
+                    </p>
+
+                </div>
+
+                <div class="card"
+                onclick="showSection('marks')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/2620/2620971.png">
+
+                    <h2>📊 Marks</h2>
+
+                    <p>
+                        Monitor subject-wise academic performance.
+                    </p>
+
+                </div>
+
+                <div class="card"
+                onclick="showSection('notifications')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png">
+
+                    <h2>🔔 Notifications</h2>
+
+                    <p>
+                        Get latest school announcements.
+                    </p>
+
+                </div>
+
+                <div class="card"
+                onclick="showSection('teachers')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+
+                    <h2>💬 Contact Teacher</h2>
+
+                    <p>
+                        Communicate directly with teachers.
+                    </p>
+
+                </div>
+
+                <div class="card"
+                onclick="showSection('settings')">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">
+
+                    <h2>⚙ Settings</h2>
+
+                    <p>
+                        Manage parent profile and preferences.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CHILD INFO -->
+
+        <div id="childinfo" class="section">
+
+            <div class="section-card">
+
+                <h2>👦 Student Details</h2>
+
+                <div class="info-box">
+                    <p><strong>Name:</strong> Aarav Sharma</p>
+                    <p><strong>USN:</strong> 1CB24CS001</p>
+                    <p><strong>Department:</strong> CSE</p>
+                    <p><strong>Semester:</strong> 1st Semester</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ATTENDANCE -->
+
+        <div id="attendance" class="section">
+
+            <div class="section-card">
+
+                <h2>📅 Attendance Overview</h2>
+
+                <div class="report-box">
+                    DBMS Attendance : 92%
+                </div>
+
+                <div class="report-box">
+                    Python Attendance : 95%
+                </div>
+
+                <div class="report-box">
+                    Web Development Attendance : 89%
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MARKS -->
+
+        <div id="marks" class="section">
+
+            <div class="section-card">
+
+                <h2>📊 Academic Marks</h2>
+
+                <div class="report-box">
+                    DBMS : 84 Marks
+                </div>
+
+                <div class="report-box">
+                    Python : 91 Marks
+                </div>
+
+                <div class="report-box">
+                    Web Development : 88 Marks
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+
+        <div id="notifications" class="section">
+
+            <div class="section-card">
+
+                <h2>🔔 Notifications</h2>
+
+                <div class="notification-box">
+                    Internal Exams begin from Monday.
+                </div>
+
+                <div class="notification-box">
+                    Parent-Teacher meeting on Friday.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTACT TEACHER -->
+
+        <div id="teachers" class="section">
+
+            <div class="section-card">
+
+                <h2>💬 Contact Teacher</h2>
+
+                <input type="text"
+                placeholder="Teacher Name">
+
+                <textarea
+                placeholder="Write your message..."></textarea>
+
+                <button onclick="sendMessage()">
+                    Send Message
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS -->
+
+        <div id="settings" class="section">
+
+            <div class="section-card">
+
+                <h2>⚙ Parent Settings</h2>
+
+                <input type="text"
+                placeholder="Parent Name">
+
+                <input type="email"
+                placeholder="Parent Email">
+
+                <button onclick="saveSettings()">
+                    Save Settings
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showSection(sectionId){
+
+    // Hide all sections
+
+    const sections =
+    document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+
+        section.classList.remove('active-section');
+
+    });
+
+    // Show selected section
+
+    document.getElementById(sectionId)
+    .classList.add('active-section');
+
+    // Sidebar active effect
+
+    const menuItems =
+    document.querySelectorAll('.sidebar ul li');
+
+    menuItems.forEach(item => {
+
+        item.classList.remove('active');
+
+    });
+
+    event.target.classList.add('active');
+
+}
+
+function sendMessage(){
+
+    alert('Message Sent Successfully 💬');
+
+}
+
+function saveSettings(){
+
+    alert('Settings Saved Successfully ⚙');
+
+}
+
+</script>
+</body>
+</html>

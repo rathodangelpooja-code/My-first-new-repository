@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Theme Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#111827;
+    color:white;
+    font-family:Poppins;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:450px;
+    background:#1f2937;
+    padding:35px;
+    border-radius:25px;
+}
+
+.theme{
+    padding:18px;
+    border-radius:15px;
+    margin-top:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.theme:hover{
+    transform:translateY(-5px);
+}
+
+.dark{
+    background:#111827;
+}
+
+.purple{
+    background:linear-gradient(135deg,#7c3aed,#4f46e5);
+}
+
+.blue{
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎨 Choose Your Theme</h1>
+
+    <div class="theme dark" onclick="changeTheme('Dark Mode Enabled 🌙')">
+        Dark Theme
+    </div>
+
+    <div class="theme purple" onclick="changeTheme('Purple Theme Enabled 💜')">
+        Purple Theme
+    </div>
+
+    <div class="theme blue" onclick="changeTheme('Blue Theme Enabled 💙')">
+        Blue Theme
+    </div>
+
+</div>
+
+<script>
+
+function changeTheme(message){
+    alert(message);
+}
+
+</script>
+
+</body>
+</html>

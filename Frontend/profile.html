@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.card{
+    width:420px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:100px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.input-box{
+    margin-top:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    outline:none;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#6366f1;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="profile">
+
+        <img src="https://i.pravatar.cc/150" alt="profile">
+
+        <h1>Pooja Rathod</h1>
+
+        <p>CSE Student 🚀</p>
+
+    </div>
+
+    <div class="input-box">
+        <input type="text" placeholder="Update Name">
+    </div>
+
+    <div class="input-box">
+        <input type="email" placeholder="Update Email">
+    </div>
+
+    <div class="input-box">
+        <input type="text" placeholder="Department">
+    </div>
+
+    <button onclick="saveProfile()">
+        Save Changes
+    </button>
+
+</div>
+
+<script>
+
+function saveProfile(){
+    alert("Profile Updated Successfully ✨");
+}
+
+</script>
+
+</body>
+</html>

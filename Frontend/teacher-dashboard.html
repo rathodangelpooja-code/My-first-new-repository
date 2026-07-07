@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+    <link rel="stylesheet" href="teacher-dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>CampusBridge</h2>
+
+        <ul>
+
+            <li class="active"
+            onclick="showSection('dashboard')">
+                🏠 Dashboard
+            </li>
+
+            <li onclick="showSection('assignments')">
+                📚 Assignments
+            </li>
+
+            <li onclick="showSection('attendance')">
+                📅 Attendance
+            </li>
+
+            <li onclick="showSection('notes')">
+                📝 Notes
+            </li>
+
+            <li onclick="showSection('reports')">
+                📊 Reports
+            </li>
+
+            <li onclick="showSection('notifications')">
+                🔔 Notifications
+            </li>
+
+            <li onclick="showSection('settings')">
+                ⚙ Settings
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div>
+
+                <h1>Welcome Back, Teacher 👨‍🏫</h1>
+
+                <p>
+                    Manage students, classes and academic activities efficiently.
+                </p>
+
+            </div>
+
+            <img src="https://i.pravatar.cc/100"
+            alt="Teacher">
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard" class="section active-section">
+
+            <div class="cards-grid">
+
+                <div class="card"
+onclick="showSection('assignments')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+    <h2>📚 Assignments</h2>
+
+    <p>
+        Upload and manage student assignments.
+    </p>
+
+</div>
+
+                <div class="card"
+onclick="showSection('attendance')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png">
+
+    <h2>📅 Attendance</h2>
+
+    <p>
+        Track and update attendance records.
+    </p>
+
+</div>
+
+                <div class="card"
+onclick="showSection('notes')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png">
+
+    <h2>📝 Notes</h2>
+
+    <p>
+        Upload notes and study resources.
+    </p>
+
+</div>
+
+                <div class="card"
+onclick="showSection('reports')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2620/2620971.png">
+
+    <h2>📊 Reports</h2>
+
+    <p>
+        Monitor student performance reports.
+    </p>
+
+</div>
+
+                <div class="card"
+onclick="showSection('notifications')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png">
+
+    <h2>🔔 Notifications</h2>
+
+    <p>
+        Send important academic updates.
+    </p>
+
+</div>
+               <div class="card"
+onclick="showSection('settings')">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">
+
+    <h2>⚙ Settings</h2>
+
+    <p>
+        Customize teacher preferences and profile.
+    </p>
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- ASSIGNMENTS -->
+
+        <div id="assignments" class="section">
+
+            <div class="section-card">
+
+                <h2>📚 Upload Assignment</h2>
+
+                <input type="text"
+                placeholder="Subject Name">
+
+                <input type="text"
+                placeholder="Assignment Title">
+
+                <input type="date">
+
+                <textarea
+                placeholder="Write assignment description..."></textarea>
+
+                <button onclick="uploadAssignment()">
+                    Publish Assignment
+                </button>
+                <div class="recent-assignments">
+
+    <h2>📚 Recent Assignments</h2>
+
+    <div class="assignment-box">
+
+        <div>
+
+            <h3>DBMS Mini Project</h3>
+
+            <p>Due Tomorrow</p>
+
+        </div>
+
+        <span class="priority high">
+            High Priority
+        </span>
+
+    </div>
+
+    <div class="assignment-box">
+
+        <div>
+
+            <h3>Python File Handling</h3>
+
+            <p>Due in 3 Days</p>
+
+        </div>
+
+        <span class="priority medium">
+            Medium
+        </span>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- ATTENDANCE -->
+
+        <div id="attendance" class="section">
+
+    <div class="section-card">
+
+        <div class="attendance-top">
+
+            <h2>📅 Attendance Management</h2>
+
+            <button onclick="addStudent()">
+                + Add Student
+            </button>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="attendance-stats">
+
+            <div class="stat-box">
+                <h3 id="totalStudents">3</h3>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>92%</h3>
+                <p>Average Attendance</p>
+            </div>
+
+        </div>
+        <h3 id="clock"></h3>
+
+        <!-- STUDENT LIST -->
+
+        <div id="studentList">
+
+            <!-- STUDENT -->
+
+            <div class="student">
+
+                <div>
+
+                    <h3>Aarav Sharma</h3>
+
+                    <p>USN: 1CB24CS001</p>
+
+                </div>
+
+                <div class="student-actions">
+
+                    <button onclick="toggleAttendance(this)">
+                        Present
+                    </button>
+
+                    <button class="remove-btn"
+                    onclick="removeStudent(this)">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+            <input type="text"
+id="searchStudent"
+placeholder="Search Student..."
+onkeyup="searchStudent()">
+
+            <!-- STUDENT -->
+
+            <div class="student">
+
+                <div>
+
+                    <h3>Priya Verma</h3>
+
+                    <p>USN: 1CB24CS002</p>
+
+                </div>
+
+                <div class="student-actions">
+
+                    <button onclick="toggleAttendance(this)">
+                        Present
+                    </button>
+
+                    <button class="remove-btn"
+                    onclick="removeStudent(this)">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+        <!-- NOTES -->
+
+        <div id="notes" class="section">
+
+            <div class="section-card">
+
+                <h2>📝 Upload Notes</h2>
+
+                <input type="text"
+                placeholder="Subject Name">
+
+                <textarea
+                placeholder="Write notes here..."></textarea>
+
+                <button onclick="uploadNotes()">
+                    Upload Notes
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- REPORTS -->
+
+        <div id="reports" class="section">
+
+            <div class="section-card">
+
+                <h2>📊 Student Reports</h2>
+
+                <div class="report-box">
+                    DBMS Average Score: 84%
+                </div>
+
+                <div class="report-box">
+                    Python Average Score: 91%
+                </div>
+
+                <div class="report-box">
+                    Web Development Average Score: 88%
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+
+        <div id="notifications" class="section">
+
+            <div class="section-card">
+
+                <h2>🔔 Send Notification</h2>
+
+                <textarea
+                placeholder="Write announcement here..."></textarea>
+
+                <button onclick="sendNotification()">
+                    Send Notification
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS -->
+
+        <div id="settings" class="section">
+
+            <div class="section-card">
+
+                <h2>⚙ Teacher Settings</h2>
+
+                <input type="text"
+                placeholder="Teacher Name">
+
+                <input type="email"
+                placeholder="Teacher Email">
+
+                <button onclick="saveSettings()">
+                    Save Settings
+                </button>
+                <button onclick="toggleDarkMode()">
+    Toggle Dark Mode
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showSection(sectionId){
+
+    const sections = document.querySelectorAll(".section");
+
+    sections.forEach(section => {
+        section.classList.remove("active-section");
+    });
+
+    document.getElementById(sectionId)
+    .classList.add("active-section");
+
+}
+
+function uploadAssignment(){
+
+    alert("Assignment Uploaded Successfully 🚀");
+
+}
+
+function uploadNotes(){
+
+    alert("Notes Uploaded Successfully 📚");
+
+}
+
+function sendNotification(){
+
+    alert("Notification Sent Successfully 🔔");
+
+}
+
+function saveSettings(){
+
+    alert("Settings Saved Successfully ⚙");
+
+}
+
+function toggleAttendance(button){
+
+    if(button.innerText === "Present"){
+
+        button.innerText = "Absent";
+        button.style.background = "#ef4444";
+
+    } else {
+
+        button.innerText = "Present";
+        button.style.background = "#22c55e";
+
+    }
+
+}
+
+function addStudent(){
+
+    const studentName = prompt("Enter Student Name");
+    const studentUSN = prompt("Enter Student USN");
+
+    if(studentName && studentUSN){
+
+        const studentList = document.getElementById("studentList");
+
+        const studentDiv = document.createElement("div");
+
+        studentDiv.classList.add("student");
+
+        studentDiv.innerHTML = `
+
+            <div>
+
+                <h3>${studentName}</h3>
+
+                <p>USN: ${studentUSN}</p>
+
+            </div>
+
+            <div class="student-actions">
+
+                <button onclick="toggleAttendance(this)">
+                    Present
+                </button>
+
+                <button class="remove-btn"
+                onclick="removeStudent(this)">
+                    Remove
+                </button>
+
+            </div>
+
+        `;
+
+        studentList.appendChild(studentDiv);
+
+        updateStudentCount();
+
+    }
+
+}
+
+function removeStudent(button){
+
+    button.parentElement.parentElement.remove();
+
+    updateStudentCount();
+
+}
+
+function updateStudentCount(){
+
+    const totalStudents =
+    document.querySelectorAll(".student").length;
+
+    document.getElementById("totalStudents")
+    .innerText = totalStudents;
+
+}
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+}
+setInterval(() => {
+
+    const now = new Date();
+
+    document.getElementById("clock")
+    .innerText = now.toLocaleTimeString();
+
+},1000);
+function searchStudent(){
+
+    const input =
+    document.getElementById("searchStudent")
+    .value.toLowerCase();
+
+    const students =
+    document.querySelectorAll(".student");
+
+    students.forEach(student => {
+
+        const name =
+        student.innerText.toLowerCase();
+
+        if(name.includes(input)){
+
+            student.style.display = "flex";
+
+        } else {
+
+            student.style.display = "none";
+
+        }
+
+    });
+
+}
+</script>
+</body>
+</html>

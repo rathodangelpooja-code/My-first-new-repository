@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assignments</title>
+
+    <link rel="stylesheet" href="assignment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <h2>CampusBridge</h2>
+
+            <ul>
+
+                <li class="active" onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+
+                <li onclick="window.location.href='assignment.html'">
+                    📚 Assignments
+                </li>
+
+                <li onclick="window.location.href='attendance.html'">
+                    📅 Attendance
+                </li>
+
+                <li onclick="window.location.href='notes.html'">
+                    📝 Notes
+                </li>
+
+                <li onclick="window.location.href='notifications.html'">
+                    🔔 Notifications
+                </li>
+
+                <li onclick="window.location.href='settings.html'">
+                    ⚙ Settings
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- HEADER -->
+
+            <div class="header">
+
+                <div>
+
+                    <h1>Turn Deadlines Into Achievements ✨</h1>
+
+                    <p>
+                        Progress happens one assignment at a time.
+                    </p>
+
+                </div>
+
+                <img src="https://i.pravatar.cc/100" alt="Profile">
+
+            </div>
+
+            <!-- ASSIGNMENT CARDS -->
+
+            <div class="assignments-grid">
+
+                <!-- CARD 1 -->
+
+                <div class="assignment-card">
+
+                    <div class="subject">DBMS</div>
+
+                    <h2>Database Schema Design</h2>
+
+                    <p>
+                        Design ER diagram and relational schema for library system.
+                    </p>
+
+                    <div class="bottom">
+
+                        <span>📅 Due: Tomorrow</span>
+
+                        <button onclick="submitAssignment(this)">
+                            Submit
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="assignment-card">
+
+                    <div class="subject python">Python</div>
+
+                    <h2>File Handling Project</h2>
+
+                    <p>
+                        Build a mini student record management system using Python.
+                    </p>
+
+                    <div class="bottom">
+
+                        <span>📅 Due: 3 Days</span>
+
+                        <button onclick="submitAssignment(this)">
+                            Submit
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="assignment-card">
+
+                    <div class="subject web">Web Dev</div>
+
+                    <h2>Responsive Dashboard UI</h2>
+
+                    <p>
+                        Create a responsive student dashboard using HTML & CSS.
+                    </p>
+
+                    <div class="bottom">
+
+                        <span>📅 Due: 5 Days</span>
+
+                        <button onclick="submitAssignment(this)">
+                            Submit
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MOTIVATION -->
+
+            <div class="motivation">
+
+                <h2>Study Reminder 🚀</h2>
+
+                <p>
+                    “The future depends on what you do today.”
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function submitAssignment(button) {
+
+            alert("Assignment Submitted Successfully 🚀");
+
+            button.innerText = "Submitted ✓";
+
+            button.style.opacity = "0.7";
+
+            button.disabled = true;
+        }
+
+    </script>
+
+</body>
+</html>

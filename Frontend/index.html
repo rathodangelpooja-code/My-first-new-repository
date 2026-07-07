@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>CampusBridge</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <div class="login-box">
+
+            <h1>CampusBridge ✨</h1>
+
+            <p class="subtitle">
+
+                Connecting Students,
+                Teachers & Parents
+
+            </p>
+
+            <input type="email"
+            id="email"
+            placeholder="Enter Email">
+
+            <input type="password"
+            id="password"
+            placeholder="Enter Password">
+
+            <!-- ROLE SELECT -->
+
+            <select id="role">
+
+                <option value="student">
+                    Student
+                </option>
+
+                <option value="teacher">
+                    Teacher
+                </option>
+
+                <option value="parent">
+                    Parent
+                </option>
+
+            </select>
+
+            <button id="loginBtn">
+
+    Login
+
+</button>
+
+<p style="margin-top:15px; color:white;">
+
+    Don't have an account?
+
+    <a href="signup.html"
+    style="color:#6c63ff; text-decoration:none; font-weight:600;">
+
+        Signup
+
+    </a>
+
+</p>
+
+<p id="message"></p>
+
+        </div>
+
+    </div>
+
+   <script>
+
+document.getElementById("loginBtn")
+.addEventListener("click", async function () {
+
+    const email =
+    document.getElementById("email").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    const role =
+    document.getElementById("role").value;
+
+    try{
+
+        const response = await fetch(
+
+            "http://localhost:5000/login",
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    email,
+                    password,
+                    role
+
+                })
+
+            }
+
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if(data.success){
+
+            if(role === "teacher"){
+
+                window.location.href =
+                "teacher-dashboard.html";
+
+            }
+
+            else if(role === "student"){
+
+                window.location.href =
+                "dashboard.html";
+
+            }
+
+            else if(role === "parent"){
+
+                window.location.href =
+                "parent-dashboard.html";
+
+            }
+
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Server Error ❌");
+
+    }
+
+});
+
+</script>
+<script>
+
+document.getElementById("loginBtn")
+.addEventListener("click", function () {
+
+    const email =
+    document.getElementById("email").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    const role =
+    document.getElementById("role").value;
+
+    if(email === "" || password === ""){
+
+        alert("Please fill all fields ⚠");
+
+        return;
+
+    }
+
+    if(role === "teacher"){
+
+        window.location.href =
+        "teacher-dashboard.html";
+
+    }
+
+    else if(role === "student"){
+
+        window.location.href =
+        "dashboard.html";
+
+    }
+
+    else if(role === "parent"){
+
+        window.location.href =
+        "parent-dashboard.html";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

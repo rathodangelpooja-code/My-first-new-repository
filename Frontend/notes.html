@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notes</title>
+
+    <link rel="stylesheet" href="notes.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <h2>CampusBridge</h2>
+
+            <ul>
+
+                <li class="active" onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+
+                <li onclick="window.location.href='assignment.html'">
+                    📚 Assignments
+                </li>
+
+                <li onclick="window.location.href='attendance.html'">
+                    📅 Attendance
+                </li>
+
+                <li onclick="window.location.href='notes.html'">
+                    📝 Notes
+                </li>
+
+                <li onclick="window.location.href='notifications.html'">
+                    🔔 Notifications
+                </li>
+
+                <li onclick="window.location.href='settings.html'">
+                    ⚙ Settings
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- HEADER -->
+
+            <div class="header">
+
+                <div>
+
+                    <h1>Knowledge Is Your Superpower 📚</h1>
+
+                    <p>
+                        Organize your learning journey one note at a time.
+                    </p>
+
+                </div>
+
+                <img src="https://i.pravatar.cc/100" alt="Profile">
+
+            </div>
+
+            <!-- NOTES GRID -->
+
+            <div class="notes-grid">
+
+                <!-- NOTE 1 -->
+
+                <div class="note-card">
+
+                    <h2>DBMS Notes</h2>
+
+                    <p>
+                        ER diagrams, normalization, SQL queries and relational models.
+                    </p>
+
+                    <button onclick="openNotes('dbms')">
+                        Download
+                    </button>
+
+                </div>
+
+                <!-- NOTE 2 -->
+
+                <div class="note-card">
+
+                    <h2>Python Programming</h2>
+
+                    <p>
+                        File handling, functions, OOP concepts and mini projects.
+                    </p>
+
+                    <button onclick="openNotes('python')">
+                        Download
+                    </button>
+
+                </div>
+
+                <!-- NOTE 3 -->
+
+                <div class="note-card">
+
+                    <h2>Web Development</h2>
+
+                    <p>
+                        HTML, CSS, JavaScript and responsive UI design concepts.
+                    </p>
+
+                    <button onclick="openNotes('web')">
+                        Download
+                    </button>
+
+                </div>
+
+                <!-- NOTE 4 -->
+
+                <div class="note-card">
+
+                    <h2>Data Structures</h2>
+
+                    <p>
+                        Trees, graphs, linked lists, stacks and queue implementations.
+                    </p>
+
+                    <button onclick="openNotes('ds')">
+                        Download
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MOTIVATION -->
+
+            <div class="motivation">
+
+                <h2>Study Reminder ✨</h2>
+
+                <p>
+                    “The more you learn today, the stronger you become tomorrow.”
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openNotes(subject) {
+
+            let notesContent = "";
+
+            if(subject === "dbms") {
+
+                notesContent =
+                "📘 DBMS Notes\n\n" +
+                "• ER Diagrams\n" +
+                "• Normalization\n" +
+                "• SQL Queries\n" +
+                "• Primary & Foreign Keys\n" +
+                "• Transactions and ACID Properties";
+
+            }
+
+            else if(subject === "python") {
+
+                notesContent =
+                "🐍 Python Notes\n\n" +
+                "• Functions\n" +
+                "• File Handling\n" +
+                "• OOP Concepts\n" +
+                "• Loops & Conditions\n" +
+                "• Mini Projects";
+
+            }
+
+            else if(subject === "web") {
+
+                notesContent =
+                "🌐 Web Development Notes\n\n" +
+                "• HTML Basics\n" +
+                "• CSS Styling\n" +
+                "• JavaScript DOM\n" +
+                "• Responsive Design\n" +
+                "• Flexbox & Grid";
+
+            }
+
+            else if(subject === "ds") {
+
+                notesContent =
+                "📊 Data Structures Notes\n\n" +
+                "• Arrays\n" +
+                "• Linked Lists\n" +
+                "• Stacks & Queues\n" +
+                "• Trees & Graphs\n" +
+                "• Sorting Algorithms";
+
+            }
+
+            alert(notesContent);
+
+        }
+
+    </script>
+
+</body>
+</html>
